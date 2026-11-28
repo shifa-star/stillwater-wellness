@@ -161,6 +161,10 @@ textarea { min-height: 120px; }
   margin-top: 10px;
 }
 
+.plan-body {
+  white-space: pre-wrap;
+}
+
 .legal {
   background: #283890;
   color: #f7f4ee;

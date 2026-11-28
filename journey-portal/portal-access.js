@@ -34,6 +34,20 @@
     return summary.status === "approved";
   }
 
+  function canReadPlan(viewer, plan, edition) {
+    if (!viewer || !viewer.userId || !plan || !edition) return false;
+    if (plan.edition_id !== edition.id) return false;
+    if (isAdmin(viewer)) return true;
+    return ownsEdition(viewer, edition) && plan.status === "approved";
+  }
+
+  function httpsUrl(value) {
+    var url = String(value == null ? "" : value).trim();
+    if (!url) return "";
+    if (url.length > 500 || !/^https:\/\/\S+$/.test(url)) return null;
+    return url;
+  }
+
   function visibleEditions(viewer, editions) {
     return (editions || []).filter(function (edition) {
       return canReadEdition(viewer, edition);
@@ -45,6 +59,14 @@
     (editions || []).forEach(function (edition) { byId[edition.id] = edition; });
     return (summaries || []).filter(function (summary) {
       return canReadSummary(viewer, summary, byId[summary.edition_id]);
+    });
+  }
+
+  function visiblePlans(viewer, plans, editions) {
+    var byId = {};
+    (editions || []).forEach(function (edition) { byId[edition.id] = edition; });
+    return (plans || []).filter(function (plan) {
+      return plan && plan.status === "approved" && canReadPlan(viewer, plan, byId[plan.edition_id]);
     });
   }
 
@@ -86,11 +108,20 @@
     return map;
   }
 
-  function timeline(summaries, scans, sleepLogs) {
+  function timeline(summaries, scans, sleepLogs, plans) {
     var items = [];
     (summaries || []).forEach(function (row) {
       if (row.status !== "approved") return;
       items.push({ at: row.reviewed_at || row.created_at, kind: "summary", title: row.title, text: row.body });
+    });
+    (plans || []).forEach(function (row) {
+      if (row.status !== "approved") return;
+      items.push({
+        at: row.reviewed_at || row.created_at,
+        kind: "plan",
+        title: row.title || "Wellness Success Plan",
+        text: "Your Wellness Success Plan is ready."
+      });
     });
     (scans || []).forEach(function (row) {
       items.push({ at: row.scanned_on, kind: "scan", title: row.title || "Scan", text: "A scan was added for " + row.scanned_on + "." });
@@ -108,8 +139,11 @@
     screenFor: screenFor,
     canReadEdition: canReadEdition,
     canReadSummary: canReadSummary,
+    canReadPlan: canReadPlan,
+    httpsUrl: httpsUrl,
     visibleEditions: visibleEditions,
     visibleSummaries: visibleSummaries,
+    visiblePlans: visiblePlans,
     progressLines: progressLines,
     timeline: timeline
   };

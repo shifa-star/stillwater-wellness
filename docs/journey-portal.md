@@ -45,6 +45,12 @@ On the Review screen, enter the client's email and name, then choose **Create ed
 
 Then, in **Authentication → Users → Invite**, invite that same email. When they open the sign-in link, `portal_claim_edition` attaches their user id to the edition. Until that user exists, they cannot sign in.
 
+## Wellness Success Plan
+
+Run `supabase/migrations/20261128110000_portal_plans.sql` in the SQL editor after the first portal migration. Do not run it from a pull request.
+
+On Review, choose the client's edition. Paste the plan, or add a link that starts with `https://` (a Google Doc or a PDF), then choose **Save as draft**. The client cannot see a draft. Approve it on Review. The plan then appears on that client's Wellness Success Plan tab, and in What's new. Reject keeps it hidden. Edit changes the text or the link and leaves the status as it is.
+
 ## 6. Intake contract for a future workflow
 
 Do not run an n8n workflow for this until the date Clan Mother set. The health story form at `onenesswellnesslifestyles.com/health-history` already posts to a GoHighLevel inbound webhook. A later workflow may call the database function below. It must not call it with the service role key from a browser, and that key must not be written into the repo.
