@@ -9,7 +9,7 @@
   var access = root.OnenessPortalAccess;
   var config = root.ONENESS_PORTAL_AUTH || {};
   var sb = null;
-  var state = { session: null, profile: null, editions: [], edition: null, view: "timeline" };
+  var state = { session: null, profile: null, editions: [], edition: null, view: "timeline", notice: "" };
 
   function $(id) { return document.getElementById(id); }
   function esc(value) {
@@ -67,6 +67,7 @@
           summaries: model.summaries || [],
           planDrafts: model.planDrafts || [],
           editions: model.editions || [],
+          notice: model.notice || "",
           admin: true,
           edition: null
         });
@@ -92,6 +93,7 @@
         summaries: model.summaries || [],
         planDrafts: model.planDrafts || [],
         editions: model.editions || [],
+        notice: model.notice || "",
         admin: admin,
         edition: edition
       })
@@ -219,18 +221,33 @@
     return '<section class="panel"><h2>Your name</h2><form id="name-form"><label for="display-name">Name on this edition</label><input id="display-name" value="' + esc(edition.display_name || "") + '" maxlength="80"><button class="pill" type="submit">Save name</button></form></section>';
   }
 
-  function editionName(edition) {
+  function editionById(editions, id) {
+    var found = null;
+    (editions || []).forEach(function (item) {
+      if (item.id === id) found = item;
+    });
+    return found;
+  }
+
+  function editionChoiceLabel(edition) {
     if (!edition) return "this client";
-    return edition.display_name || edition.client_email || "this client";
+    var name = edition.display_name || "";
+    var email = edition.client_email || "";
+    if (name && email && name.toLowerCase() !== email.toLowerCase()) return name + ", " + email;
+    return email || name || "this client";
+  }
+
+  function editionOptions(editions, selectedId) {
+    return (editions || []).map(function (edition) {
+      var selected = selectedId && edition.id === selectedId ? " selected" : "";
+      return '<option value="' + esc(edition.id) + '"' + selected + ">" + esc(editionChoiceLabel(edition)) + "</option>";
+    }).join("");
   }
 
   function planDraftHtml(row, editions) {
-    var edition = null;
-    (editions || []).forEach(function (item) {
-      if (item.id === row.edition_id) edition = item;
-    });
+    var edition = editionById(editions, row.edition_id);
     var linkField = access.httpsUrl(row.link_url) || "";
-    return '<article class="letter" data-plan="' + esc(row.id) + '"><h3>Plan for ' + esc(editionName(edition)) + "</h3>"
+    return '<article class="letter" data-plan="' + esc(row.id) + '"><h3>Plan for ' + esc(editionChoiceLabel(edition)) + "</h3>"
       + (String(row.body || "").trim() ? '<p class="plan-body">' + esc(row.body) + "</p>" : "")
       + planLinkHtml(row.link_url)
       + '<label>Plan text</label><textarea data-edit>' + esc(row.body || "") + "</textarea>"
@@ -238,31 +255,42 @@
       + '<div class="row"><button type="button" class="pill" data-act="approve">Approve</button><button type="button" class="pill quiet" data-act="edit">Edit</button><button type="button" class="pill quiet" data-act="reject">Reject</button></div></article>';
   }
 
+  function noteDraftHtml(row, editions, fallback) {
+    var edition = editionById(editions, row.edition_id) || fallback;
+    return '<article class="letter" data-summary="' + esc(row.id) + '"><h3>Note for ' + esc(editionChoiceLabel(edition)) + "</h3><p>" + esc(row.title) + "</p><p>" + esc(row.body) + '</p><textarea data-edit></textarea><div class="row"><button type="button" class="pill" data-act="approve">Approve</button><button type="button" class="pill quiet" data-act="edit">Edit</button><button type="button" class="pill quiet" data-act="reject">Reject</button></div></article>';
+  }
+
   function adminHtml(data) {
     var editions = data.editions || [];
-    var notes = (data.summaries || []).filter(function (row) { return row.status === "draft"; }).map(function (row) {
-      return '<article class="letter" data-summary="' + esc(row.id) + '"><h3>' + esc(row.title) + '</h3><p>' + esc(row.body) + '</p><textarea data-edit></textarea><div class="row"><button type="button" class="pill" data-act="approve">Approve</button><button type="button" class="pill quiet" data-act="edit">Edit</button><button type="button" class="pill quiet" data-act="reject">Reject</button></div></article>';
-    }).join("");
-    var planQueue = (data.planDrafts || []).filter(function (row) { return row.status === "draft"; }).map(function (row) {
+    var open = data.edition;
+    var openId = open && open.id;
+    var notes = openId ? (data.summaries || []).filter(function (row) { return row.status === "draft"; }).map(function (row) {
+      return noteDraftHtml(row, editions, open);
+    }).join("") : "";
+    var planQueue = openId ? (data.planDrafts || []).filter(function (row) {
+      return row.status === "draft" && row.edition_id === openId;
+    }).map(function (row) {
       return planDraftHtml(row, editions);
-    }).join("");
+    }).join("") : "";
     var waiting = notes + planQueue;
-    var options = editions.map(function (edition) {
-      var name = edition.display_name || edition.client_email;
-      var email = edition.client_email || "";
-      var label = name && email && name !== email ? name + ", " + email : (name || email);
-      return '<option value="' + esc(edition.id) + '">' + esc(label) + "</option>";
-    }).join("");
+    var emptyQueue = openId ? "<p>No drafts waiting.</p>" : "<p>Choose a client to open their page.</p>";
+    var picker = '<label for="review-edition">Client</label><select id="review-edition"><option value="">Choose a client</option>'
+      + editionOptions(editions, openId) + "</select>";
+    var notice = data.notice ? '<p class="status" id="edition-notice">' + esc(data.notice) + "</p>" : "";
+    var planOptions = '<option value="">Choose a client</option>' + editionOptions(editions, openId);
     var planForm = editions.length
-      ? '<form id="plan-form"><label for="plan-edition">Edition</label><select id="plan-edition" required>' + options + '</select><label for="plan-title">Title</label><input id="plan-title" value="Wellness Success Plan" maxlength="160" required><label for="plan-body">Plan</label><textarea id="plan-body"></textarea><label for="plan-link">Link to Google Doc or PDF</label><input id="plan-link" type="url" inputmode="url" placeholder="https://"><button class="pill" type="submit">Save as draft</button><p id="plan-status" class="status"></p></form>'
+      ? '<form id="plan-form"><label for="plan-edition">Edition</label><select id="plan-edition" required>' + planOptions + '</select><label for="plan-title">Title</label><input id="plan-title" value="Wellness Success Plan" maxlength="160" required><label for="plan-body">Plan</label><textarea id="plan-body"></textarea><label for="plan-link">Link to Google Doc or PDF</label><input id="plan-link" type="url" inputmode="url" placeholder="https://"><button class="pill" type="submit">Save as draft</button><p id="plan-status" class="status"></p></form>'
       : "<p>Create an edition first. Then you can add a plan.</p>";
-    return '<section class="panel"><h2>Review</h2><p>Only an approved note becomes visible to the client.</p>'
-      + (waiting || "<p>No drafts waiting.</p>")
+    return '<section class="panel"><h2>Review</h2>'
+      + picker
+      + notice
+      + '<p>Only an approved note becomes visible to the client.</p>'
+      + (waiting || emptyQueue)
       + "</section>"
       + '<section class="panel"><h2>Add a Wellness Success Plan</h2><p>Only an approved plan becomes visible to the client.</p>'
       + planForm
       + "</section>"
-      + '<section class="panel"><h3>Invite a client</h3><form id="invite-form"><label for="invite-email">Email</label><input id="invite-email" type="email" required><label for="invite-name">Name</label><input id="invite-name" maxlength="80"><button class="pill" type="submit">Create edition</button></form><p class="note">Creating the edition does not send mail from this page. Invite that email from Authentication, Users, so they can sign in. There is no public registration.</p></section>';
+      + '<section class="panel"><h3>Invite a client</h3><form id="invite-form"><label for="invite-email">Email</label><input id="invite-email" type="email" required><label for="invite-name">Name</label><input id="invite-name" maxlength="80"><button class="pill" type="submit">Create edition</button></form><p id="invite-status" class="status"></p><p class="note">Creating the edition does not send mail from this page. Invite that email from Authentication, Users, so they can sign in. There is no public registration.</p></section>';
   }
 
   function bookAndHome() {
@@ -298,6 +326,10 @@
     if (invite) invite.addEventListener("submit", function (event) {
       event.preventDefault();
       createEdition($("invite-email").value, $("invite-name").value);
+    });
+    var picker = $("review-edition");
+    if (picker) picker.addEventListener("change", function () {
+      openEdition(picker.value);
     });
     host.querySelectorAll("[data-summary]").forEach(function (article) {
       article.querySelectorAll("[data-act]").forEach(function (button) {
@@ -335,6 +367,7 @@
       readings: state.readings || [],
       letters: state.letters || [],
       sleepLogs: state.sleepLogs || [],
+      notice: state.notice || "",
       view: state.view
     };
   }
@@ -423,8 +456,18 @@
     }).then(function (res) {
       var viewer = viewerFrom(session, state.profile);
       state.editions = access.visibleEditions(viewer, (res && res.data) || []);
-      state.edition = state.editions[0] || null;
-      if (access.isAdmin(viewer)) state.view = "admin";
+      if (access.isAdmin(viewer)) {
+        state.view = "admin";
+        state.edition = null;
+        state.summaries = [];
+        state.plans = [];
+        state.scans = [];
+        state.readings = [];
+        state.letters = [];
+        state.sleepLogs = [];
+      } else {
+        state.edition = state.editions[0] || null;
+      }
       var jobs = [];
       if (access.isAdmin(viewer)) jobs.push(loadPlanDrafts());
       if (state.edition) jobs.push(loadEdition(state.edition.id));
@@ -550,21 +593,58 @@
     });
   }
 
+  function clearEditionNotes() {
+    state.summaries = [];
+    state.plans = [];
+    state.scans = [];
+    state.readings = [];
+    state.letters = [];
+    state.sleepLogs = [];
+  }
+
+  function openEdition(id) {
+    state.notice = "";
+    state.view = "admin";
+    state.edition = editionById(state.editions, id);
+    if (!state.edition) {
+      clearEditionNotes();
+      renderEdition(currentModel());
+      return;
+    }
+    loadEdition(state.edition.id).then(function () {
+      renderEdition(currentModel());
+    });
+  }
+
   function createEdition(email, name) {
     if (!sb) return;
-    sb.rpc("portal_admin_create_edition", { p_email: email, p_display_name: name }).then(function () {
-      return sb.from("portal_editions").select("id,client_email,client_user_id,display_name");
-    }).then(function (res) {
-      var viewer = viewerFrom(state.session, state.profile);
-      state.editions = access.visibleEditions(viewer, (res && res.data) || []);
-      if (!state.edition && state.editions[0]) state.edition = state.editions[0];
-      state.view = "admin";
-      if (!state.edition) {
-        renderEdition(currentModel());
+    var typed = String(email || "").trim().toLowerCase();
+    sb.rpc("portal_admin_create_edition", { p_email: typed, p_display_name: name }).then(function (created) {
+      if (!created || created.error) {
+        var node = $("invite-status");
+        if (node) node.textContent = "The edition was not created.";
         return;
       }
-      return loadEdition(state.edition.id).then(function () {
-        renderEdition(currentModel());
+      var newId = created.data ? String(created.data) : "";
+      return sb.from("portal_editions").select("id,client_email,client_user_id,display_name").order("created_at").then(function (res) {
+        var viewer = viewerFrom(state.session, state.profile);
+        state.editions = access.visibleEditions(viewer, (res && res.data) || []);
+        var next = editionById(state.editions, newId);
+        if (!next) {
+          state.editions.forEach(function (item) {
+            if (String(item.client_email || "").toLowerCase() === typed) next = item;
+          });
+        }
+        state.edition = next;
+        state.view = "admin";
+        var shown = next && next.client_email ? next.client_email : typed;
+        state.notice = "Edition created for " + shown + ". No email was sent. Next step: invite this email in Supabase Authentication > Users.";
+        var jobs = [loadPlanDrafts()];
+        if (state.edition) jobs.push(loadEdition(state.edition.id));
+        else clearEditionNotes();
+        return Promise.all(jobs).then(function () {
+          renderEdition(currentModel());
+        });
       });
     });
   }

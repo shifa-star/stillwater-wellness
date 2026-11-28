@@ -41,7 +41,9 @@ Add this redirect URL:
 
 ## 5. Invite a client
 
-On the Review screen, enter the client's email and name, then choose **Create edition**. That writes an edition row only.
+On Review, the client picker shows each person's name and email. Choose whose page is open. The screen does not open the oldest edition on its own. Draft notes and plans on that page are labeled with that client's name and email.
+
+Enter the client's email and name, then choose **Create edition**. The screen confirms `Edition created for <email>. No email was sent. Next step: invite this email in Supabase Authentication > Users.` and opens that new edition.
 
 Then, in **Authentication → Users → Invite**, invite that same email. When they open the sign-in link, `portal_claim_edition` attaches their user id to the edition. Until that user exists, they cannot sign in.
 
