@@ -4,7 +4,7 @@
 
 'use strict';
 
-var CACHE_NAME = 'oneness-lifestyles-shell-v40';
+var CACHE_NAME = 'oneness-lifestyles-shell-v41';
 
 // The app shell that must always be available offline.
 var SHELL = [
@@ -23,10 +23,13 @@ var SHELL = [
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
-  './feather-eye.png',
-  './feather-eye-32.png',
-  './feather-eye-192.png',
-  './feather-eye-512.png',
+  './seal.ico',
+  './seal-16.png',
+  './seal-32.png',
+  './seal-48.png',
+  './seal-180.png',
+  './seal-192.png',
+  './seal-512.png',
   './images/welcome-tree-door.jpg',
   './images/door11-video.mp4',
   './images/water-bg.jpg',
