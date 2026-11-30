@@ -41,9 +41,17 @@ Add this redirect URL:
 
 ## 5. Invite a client
 
-On the Review screen, enter the client's email and name, then choose **Create edition**. That writes an edition row only.
+On Review, the client picker shows each person's name and email. Choose whose page is open. The screen does not open the oldest edition on its own. Draft notes and plans on that page are labeled with that client's name and email.
+
+Enter the client's email and name, then choose **Create edition**. The screen confirms `Edition created for <email>. No email was sent. Next step: invite this email in Supabase Authentication > Users.` and opens that new edition.
 
 Then, in **Authentication → Users → Invite**, invite that same email. When they open the sign-in link, `portal_claim_edition` attaches their user id to the edition. Until that user exists, they cannot sign in.
+
+## Wellness Success Plan
+
+Run `supabase/migrations/20261128110000_portal_plans.sql` in the SQL editor after the first portal migration. Do not run it from a pull request.
+
+On Review, choose the client's edition. Paste the plan, or add a link that starts with `https://` (a Google Doc or a PDF), then choose **Save as draft**. The client cannot see a draft. Approve it on Review. The plan then appears on that client's Wellness Success Plan tab, and in What's new. Reject keeps it hidden. Edit changes the text or the link and leaves the status as it is.
 
 ## 6. Intake contract for a future workflow
 
