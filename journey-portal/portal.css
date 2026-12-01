@@ -161,6 +161,11 @@ textarea { min-height: 120px; }
   margin-top: 10px;
 }
 
+.plan-title,
+.plan-header {
+  font-weight: 700;
+}
+
 .plan-body {
   white-space: pre-wrap;
 }

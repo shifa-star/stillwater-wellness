@@ -48,6 +48,51 @@
     return url;
   }
 
+  function planLines(text) {
+    return String(text == null ? "" : text).replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+  }
+
+  function blankPlanLine(line) {
+    return String(line).trim() === "";
+  }
+
+  function urlPlanLine(line) {
+    var text = String(line).trim();
+    return /^https?:\/\/\S+$/i.test(text) || /^www\.\S+$/i.test(text);
+  }
+
+  function planHeaderLine(line, prevBlank, nextBlank) {
+    var trimmed = String(line).trim();
+    if (!trimmed || !prevBlank || !nextBlank) return false;
+    if (trimmed.length > 80) return false;
+    if (trimmed.charAt(0) === "\u2022") return false;
+    if (/^\d+\./.test(trimmed)) return false;
+    if (/[.,;]$/.test(trimmed)) return false;
+    if (urlPlanLine(trimmed)) return false;
+    return true;
+  }
+
+  function planBodyLines(text) {
+    var lines = planLines(text);
+    return lines.map(function (line, index) {
+      var prevBlank = index === 0 || blankPlanLine(lines[index - 1]);
+      var nextBlank = index === lines.length - 1 || blankPlanLine(lines[index + 1]);
+      return { text: line, header: planHeaderLine(line, prevBlank, nextBlank) };
+    });
+  }
+
+  function renderPlanBody(doc, node, text) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+    planBodyLines(text).forEach(function (part, index) {
+      if (index > 0) node.appendChild(doc.createElement("br"));
+      if (!part.text) return;
+      var span = doc.createElement("span");
+      if (part.header) span.className = "plan-header";
+      span.textContent = part.text;
+      node.appendChild(span);
+    });
+  }
+
   function visibleEditions(viewer, editions) {
     return (editions || []).filter(function (edition) {
       return canReadEdition(viewer, edition);
@@ -141,6 +186,8 @@
     canReadSummary: canReadSummary,
     canReadPlan: canReadPlan,
     httpsUrl: httpsUrl,
+    planBodyLines: planBodyLines,
+    renderPlanBody: renderPlanBody,
     visibleEditions: visibleEditions,
     visibleSummaries: visibleSummaries,
     visiblePlans: visiblePlans,

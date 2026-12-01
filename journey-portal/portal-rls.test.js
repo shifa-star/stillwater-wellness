@@ -128,6 +128,83 @@ assert.strictEqual(access.httpsUrl(""), "");
 assert.strictEqual(access.timeline([], [], [], [planApproved])[0].text, "Your Wellness Success Plan is ready.");
 assert.strictEqual(access.timeline([], [], [], [planDraft]).length, 0);
 
+function headerLines(text) {
+  return access.planBodyLines(text).filter(function (line) { return line.header; }).map(function (line) { return line.text; });
+}
+
+var longSentence = "This is a long sentence paragraph that explains the work in plain words and must stay regular text because it is longer than a short heading.";
+assert.ok(longSentence.length > 80);
+var bulletLine = "\u2022 Walk each morning and rest at dusk.";
+var part2 = [
+  "The Framework",
+  "",
+  longSentence,
+  "",
+  bulletLine,
+  "",
+  "Your Resources",
+  "",
+  "Listen here:",
+  "",
+  "https://example.com/listen",
+  "",
+  "<b>x</b>"
+].join("\n");
+var part3 = [
+  "Weeks 1 to 4: Gentle Beginning",
+  "",
+  "\u2022 Drink water with the morning",
+  "\u2022 Write one kind note",
+  "",
+  "SKIN DETOX",
+  "",
+  "1. This numbered line stays regular."
+].join("\n");
+
+assert.deepStrictEqual(headerLines(part2), ["The Framework", "Your Resources", "Listen here:", "<b>x</b>"]);
+assert.deepStrictEqual(headerLines(part3), ["Weeks 1 to 4: Gentle Beginning", "SKIN DETOX"]);
+["SKIN DETOX", "The Framework", "Your Resources", "Weeks 1 to 4: Gentle Beginning", "Listen here:"].forEach(function (line) {
+  assert.deepStrictEqual(headerLines("\n" + line + "\n"), [line]);
+});
+assert.deepStrictEqual(headerLines("\n" + bulletLine + "\n"), []);
+assert.deepStrictEqual(headerLines("\n" + longSentence + "\n"), []);
+assert.deepStrictEqual(headerLines("\nhttps://example.com/listen\n"), []);
+assert.deepStrictEqual(headerLines("\n1. This numbered line stays regular.\n"), []);
+assert.deepStrictEqual(headerLines("Keep this beside the next line\n<b>x</b>"), []);
+
+function FakeNode(name) {
+  this.nodeName = name;
+  this.className = "";
+  this.textContent = "";
+  this.children = [];
+  this.firstChild = null;
+}
+FakeNode.prototype.appendChild = function (child) {
+  this.children.push(child);
+  if (!this.firstChild) this.firstChild = child;
+  return child;
+};
+FakeNode.prototype.removeChild = function (child) {
+  this.children = this.children.filter(function (item) { return item !== child; });
+  this.firstChild = this.children[0] || null;
+  return child;
+};
+var planDoc = { createElement: function (name) { return new FakeNode(name); } };
+var planNode = new FakeNode("div");
+access.renderPlanBody(planDoc, planNode, part2);
+var shown = planNode.children.filter(function (node) { return node.nodeName === "span"; }).map(function (node) { return node.textContent; });
+assert.ok(shown.indexOf("<b>x</b>") >= 0);
+assert.ok(shown.indexOf(longSentence) >= 0);
+assert.ok(shown.indexOf(bulletLine) >= 0);
+assert.ok(planNode.children.every(function (node) { return node.nodeName !== "b"; }));
+var literal = planNode.children.filter(function (node) { return node.textContent === "<b>x</b>"; })[0];
+assert.strictEqual(literal.className, "plan-header");
+var plainBullet = planNode.children.filter(function (node) { return node.textContent === bulletLine; })[0];
+assert.strictEqual(plainBullet.className, "");
+assert.ok(client.includes("access.renderPlanBody"));
+assert.ok(client.includes("data-plan-body"));
+assert.ok(client.includes("plan-title"));
+
 const scans = [
   { scanned_on: "2026-01-01", categories: [{ name: "Rest", raw: 30, optimized: 70 }] },
   { scanned_on: "2026-02-01", categories: [{ name: "Rest", raw: 50, optimized: 70 }] }
