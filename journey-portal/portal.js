@@ -72,6 +72,7 @@
           edition: null
         });
       bindEdition(viewer, null, true);
+      fillPlanBodies(host, [model.planDrafts]);
       return;
     }
     var summaries = access.visibleSummaries(viewer, model.summaries || [], [edition]);
@@ -99,6 +100,7 @@
       })
       + bookAndHome();
     bindEdition(viewer, edition, admin);
+    fillPlanBodies(host, [plans, model.planDrafts]);
   }
 
   function adminLanding(viewer) {
@@ -165,12 +167,12 @@
     }).map(function (plan) {
       var when = planDate(plan.reviewed_at || plan.created_at);
       var body = String(plan.body || "").trim()
-        ? '<p class="plan-body">' + esc(plan.body) + "</p>"
+        ? '<div class="plan-body" data-plan-body="' + esc(plan.id) + '"></div>'
         : "";
       var link = access.httpsUrl(plan.link_url)
         ? '<p><a class="pill" href="' + esc(access.httpsUrl(plan.link_url)) + '" target="_blank" rel="noopener noreferrer">Open your plan</a></p>'
         : "";
-      return "<article><h3>" + esc(plan.title || "Wellness Success Plan") + "</h3>"
+      return "<article><h3 class=\"plan-title\">" + esc(plan.title || "Wellness Success Plan") + "</h3>"
         + (when ? "<p>" + esc(when) + "</p>" : "")
         + body
         + link
@@ -247,8 +249,8 @@
   function planDraftHtml(row, editions) {
     var edition = editionById(editions, row.edition_id);
     var linkField = access.httpsUrl(row.link_url) || "";
-    return '<article class="letter" data-plan="' + esc(row.id) + '"><h3>Plan for ' + esc(editionChoiceLabel(edition)) + "</h3>"
-      + (String(row.body || "").trim() ? '<p class="plan-body">' + esc(row.body) + "</p>" : "")
+    return '<article class="letter" data-plan="' + esc(row.id) + '"><h3 class="plan-title">Plan for ' + esc(editionChoiceLabel(edition)) + "</h3>"
+      + (String(row.body || "").trim() ? '<div class="plan-body" data-plan-body="' + esc(row.id) + '"></div>' : "")
       + planLinkHtml(row.link_url)
       + '<label>Plan text</label><textarea data-edit>' + esc(row.body || "") + "</textarea>"
       + '<label>Link to Google Doc or PDF</label><input data-link value="' + esc(linkField) + '">'
@@ -291,6 +293,19 @@
       + planForm
       + "</section>"
       + '<section class="panel"><h3>Invite a client</h3><form id="invite-form"><label for="invite-email">Email</label><input id="invite-email" type="email" required><label for="invite-name">Name</label><input id="invite-name" maxlength="80"><button class="pill" type="submit">Create edition</button></form><p id="invite-status" class="status"></p><p class="note">Creating the edition does not send mail from this page. Invite that email from Authentication, Users, so they can sign in. There is no public registration.</p></section>';
+  }
+
+  function fillPlanBodies(host, lists) {
+    if (!host || !host.querySelectorAll) return;
+    var byId = {};
+    (lists || []).forEach(function (list) {
+      (list || []).forEach(function (plan) {
+        if (plan && plan.id != null) byId[String(plan.id)] = plan.body || "";
+      });
+    });
+    host.querySelectorAll("[data-plan-body]").forEach(function (node) {
+      access.renderPlanBody(document, node, byId[node.getAttribute("data-plan-body")] || "");
+    });
   }
 
   function bookAndHome() {
