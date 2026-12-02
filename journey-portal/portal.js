@@ -7,6 +7,7 @@
   var SUPABASE_JS_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm";
   var BOOKING = "https://link.onenesswellnesslifestyles.com/widget/booking/GqDRwjfFbCG26t5FDfsy";
   var access = root.OnenessPortalAccess;
+  var skin = root.OnenessPortalSkin;
   var config = root.ONENESS_PORTAL_AUTH || {};
   var sb = null;
   var state = { session: null, profile: null, editions: [], edition: null, view: "timeline", notice: "" };
@@ -68,6 +69,9 @@
           planDrafts: model.planDrafts || [],
           editions: model.editions || [],
           notice: model.notice || "",
+          ritual: model.ritual || { settings: null, products: [] },
+          blends: [],
+          blendInternal: [],
           admin: true,
           edition: null
         });
@@ -83,7 +87,9 @@
     var sleepLogs = model.sleepLogs || [];
     var news = access.timeline(summaries, scans, sleepLogs, plans);
     var view = model.view || "timeline";
-    host.innerHTML = shellHtml(viewer, edition, admin, view)
+    var blends = skin.visibleBlends(viewer, model.blends || [], edition);
+    if (view === "blend" && !blends.length) view = "timeline";
+    host.innerHTML = shellHtml(viewer, edition, admin, view, blends.length > 0)
       + viewHtml(view, {
         news: news,
         scans: scans,
@@ -91,6 +97,10 @@
         letters: letters,
         sleepLogs: sleepLogs,
         plans: plans,
+        viewer: viewer,
+        ritual: model.ritual || { settings: null, products: [] },
+        blends: model.blends || [],
+        blendInternal: model.blendInternal || [],
         summaries: model.summaries || [],
         planDrafts: model.planDrafts || [],
         editions: model.editions || [],
@@ -108,11 +118,15 @@
       + '<nav class="nav" aria-label="Edition sections"><button type="button" class="pill quiet" data-view="admin" aria-current="true">Review</button></nav>';
   }
 
-  function shellHtml(viewer, edition, admin, view) {
-    var tabs = ["timeline", "plan", "scans", "readings", "progress", "letters", "sleep", "name"];
+  function shellHtml(viewer, edition, admin, view, showBlend) {
+    var tabs = ["timeline", "plan", "ritual"];
+    if (showBlend) tabs.push("blend");
+    tabs = tabs.concat(["scans", "readings", "progress", "letters", "sleep", "name"]);
     var labels = {
       timeline: "What's new",
       plan: "Wellness Success Plan",
+      ritual: "My Skin Health Ritual",
+      blend: "My Custom Blend",
       scans: "Scans",
       readings: "Readings",
       progress: "Progress",
@@ -132,6 +146,8 @@
 
   function viewHtml(view, data) {
     if (view === "plan") return plansHtml(data.plans);
+    if (view === "ritual") return skin.ritualHtml(data.viewer, data.ritual.settings, data.ritual.products);
+    if (view === "blend") return skin.blendHtml(data.viewer, data.blends, data.edition);
     if (view === "scans") return scansHtml(data.scans);
     if (view === "readings") return readingsHtml(data.readings);
     if (view === "progress") return progressHtml(data.scans);
@@ -292,6 +308,8 @@
       + '<section class="panel"><h2>Add a Wellness Success Plan</h2><p>Only an approved plan becomes visible to the client.</p>'
       + planForm
       + "</section>"
+      + (data.admin ? skin.ritualAdminHtml(data.ritual && data.ritual.settings, data.ritual && data.ritual.products) : "")
+      + (data.admin && open ? skin.blendAdminHtml(open, data.blends, data.blendInternal) : "")
       + '<section class="panel"><h3>Invite a client</h3><form id="invite-form"><label for="invite-email">Email</label><input id="invite-email" type="email" required><label for="invite-name">Name</label><input id="invite-name" maxlength="80"><button class="pill" type="submit">Create edition</button></form><p id="invite-status" class="status"></p><p class="note">Creating the edition does not send mail from this page. Invite that email from Authentication, Users, so they can sign in. There is no public registration.</p></section>';
   }
 
@@ -337,6 +355,19 @@
       saveName(edition.id, $("display-name").value);
     });
     if (!admin) return;
+    skin.bindAdmin(host, {
+      sb: sb,
+      edition: edition,
+      refresh: function (message) {
+        var jobs = [loadSkin()];
+        if (state.edition) jobs.push(loadEdition(state.edition.id));
+        return Promise.all(jobs).then(function () {
+          state.view = "admin";
+          state.notice = message || "";
+          renderEdition(currentModel());
+        });
+      }
+    });
     var invite = $("invite-form");
     if (invite) invite.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -382,6 +413,9 @@
       readings: state.readings || [],
       letters: state.letters || [],
       sleepLogs: state.sleepLogs || [],
+      ritual: state.ritual || { settings: null, products: [] },
+      blends: state.blends || [],
+      blendInternal: state.blendInternal || [],
       notice: state.notice || "",
       view: state.view
     };
@@ -475,6 +509,8 @@
         state.view = "admin";
         state.edition = null;
         state.summaries = [];
+        state.blends = [];
+        state.blendInternal = [];
         state.plans = [];
         state.scans = [];
         state.readings = [];
@@ -484,7 +520,7 @@
         state.edition = state.editions[0] || null;
       }
       var jobs = [];
-      if (access.isAdmin(viewer)) jobs.push(loadPlanDrafts());
+      if (access.isAdmin(viewer)) { jobs.push(loadPlanDrafts()); jobs.push(loadSkin()); }
       if (state.edition) jobs.push(loadEdition(state.edition.id));
       if (!jobs.length) {
         renderEdition(currentModel());
@@ -496,7 +532,22 @@
     });
   }
 
+  function loadSkin() {
+    return skin.loadRitual(sb).then(function (ritual) { state.ritual = ritual; });
+  }
+
   function loadEdition(editionId) {
+    var admin = access.isAdmin(viewerFrom(state.session, state.profile));
+    return Promise.all([
+      loadSkin(),
+      skin.loadBlends(sb, editionId, admin).then(function (res) {
+        state.blends = res.blends;
+        state.blendInternal = res.internal;
+      })
+    ]).then(function () { return loadEditionCore(editionId); });
+  }
+
+  function loadEditionCore(editionId) {
     return Promise.all([
       sb.from("portal_summaries").select("id,edition_id,title,body,status,created_at,reviewed_at").eq("edition_id", editionId),
       sb.from("portal_scans").select("id,edition_id,scanned_on,title,categories,created_at").eq("edition_id", editionId),
@@ -615,6 +666,8 @@
     state.readings = [];
     state.letters = [];
     state.sleepLogs = [];
+    state.blends = [];
+    state.blendInternal = [];
   }
 
   function openEdition(id) {

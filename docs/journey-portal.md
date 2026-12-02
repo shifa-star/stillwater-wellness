@@ -53,6 +53,16 @@ Run `supabase/migrations/20261128110000_portal_plans.sql` in the SQL editor afte
 
 On Review, choose the client's edition. Paste the plan, or add a link that starts with `https://` (a Google Doc or a PDF), then choose **Save as draft**. The client cannot see a draft. Approve it on Review. The plan then appears on that client's Wellness Success Plan tab, and in What's new. Reject keeps it hidden. Edit changes the text or the link and leaves the status as it is.
 
+## My Skin Health Ritual and My Custom Blend
+
+Run `supabase/migrations/20261202120000_portal_skin_blend.sql` in the SQL editor after the plans migration. Do not run it from a pull request. It is safe to run twice, and a second run never overwrites text Clan Mother has edited.
+
+**My Skin Health Ritual** is one shared set of rows (an opening line, a "go slowly" line, a patch test note, and one row per product with morning, evening, and weekly steps). One edit on Review updates every client. Everything the migration seeds is a draft. A client sees nothing until the status is set to Approved on Review.
+
+**My Custom Blend** is private to one client's edition. Each blend has a name, date made, recipe (ingredient, amount, why it is in the blend), how to use, how to store, reorder date, and notes from Clan Mother. The My Custom Blend tab appears only for a client who has an Approved blend. Row security lets a client read only an approved blend on her own edition. Only Clan Mother (admin) can write, through the admin functions. Her private working note lives in a separate table that clients can never read.
+
+On Review, choose the client. The Custom Blend form for that client appears under the Skin Health Ritual forms. Recipe lines are `ingredient | amount | why`.
+
 ## 6. Intake contract for a future workflow
 
 Do not run an n8n workflow for this until the date Clan Mother set. The health story form at `onenesswellnesslifestyles.com/health-history` already posts to a GoHighLevel inbound webhook. A later workflow may call the database function below. It must not call it with the service role key from a browser, and that key must not be written into the repo.
