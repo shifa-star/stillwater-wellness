@@ -187,3 +187,49 @@ textarea { min-height: 120px; }
   .shell { width: min(100% - 20px, 880px); }
   .brand { font-size: 1.7rem; }
 }
+
+/* My Skin Health Ritual and My Custom Blend */
+.ritual-slow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--owl-blue);
+}
+
+.ritual-note {
+  background: #fffbeb;
+  border: 1px solid #d4a855;
+  border-radius: 12px;
+  padding: 4px 14px 8px;
+  margin: 12px 0 16px;
+}
+
+.ritual-note h3 { margin: 8px 0 4px; }
+
+.ritual-product, .blend-card {
+  border-top: 1px solid var(--owl-line);
+  padding-top: 8px;
+  margin-top: 14px;
+}
+
+.ritual-when h4, .blend-card h4 {
+  margin: 10px 0 4px;
+  font-family: Raleway, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6a1f;
+}
+
+.ritual-when ol, .blend-card ul { margin: 0 0 8px; padding-left: 22px; }
+
+.blend-table th, .blend-table td { vertical-align: top; }
+
+.draft-flag {
+  background: #fff4d6;
+  border-left: 4px solid #d4a855;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  color: #5c4310;
+}

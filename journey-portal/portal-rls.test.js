@@ -47,7 +47,8 @@ assert.ok(plansSql.includes("revoke all on function public.portal_admin_set_plan
 assert.ok(plansSql.includes("grant execute on function public.portal_admin_add_plan(uuid, text, text, text) to authenticated"));
 assert.ok(plansSql.includes("grant execute on function public.portal_admin_set_plan(uuid, text, text, text) to authenticated"));
 assert.ok(docs.includes("## Wellness Success Plan"));
-assert.ok(client.includes('["timeline", "plan", "scans", "readings", "progress", "letters", "sleep", "name"]'));
+assert.ok(client.includes('["timeline", "plan", "ritual"]'));
+assert.ok(client.includes('["scans", "readings", "progress", "letters", "sleep", "name"]'));
 assert.ok(client.includes("portal_admin_add_plan"));
 assert.ok(client.includes("portal_admin_set_plan"));
 assert.ok(client.includes("Save as draft"));
@@ -213,3 +214,39 @@ assert.ok(access.progressLines(scans)[0].indexOf("moved in the direction") >= 0)
 assert.strictEqual(access.timeline(summaries, [], []).length, 2);
 
 console.log("journey portal access checks ok");
+
+// My Skin Health Ritual and My Custom Blend
+const skinSql = fs.readFileSync(path.join(root, "supabase/migrations/20261202120000_portal_skin_blend.sql"), "utf8");
+const skin = require("./portal-skin");
+["portal_skin_ritual_settings", "portal_skin_ritual_products", "portal_custom_blends", "portal_custom_blend_internal"].forEach(function (table) {
+  assert.ok(skinSql.includes("alter table public." + table + " enable row level security"), table);
+  assert.ok(skinSql.includes("revoke all on table public." + table + " from public, anon, authenticated"), table);
+  assert.ok(skinSql.includes("grant select on table public." + table + " to authenticated"), table);
+  assert.ok(!new RegExp("grant\\s+(insert|update|delete|all)\\s+on table public\\." + table, "i").test(skinSql), table);
+});
+assert.ok(skinSql.includes("status = 'approved' and public.portal_owns_edition(edition_id)"));
+assert.ok(!/glandular/i.test(skinSql) && !/glandular/i.test(fs.readFileSync(path.join(__dirname, "portal-skin.js"), "utf8")));
+assert.ok(!/skincare/i.test(skinSql) && !/skincare/i.test(fs.readFileSync(path.join(__dirname, "portal-skin.js"), "utf8")));
+assert.ok(!/gohighlevel|ghl/i.test(skinSql));
+assert.ok(page.includes('<script src="portal-skin.js"></script>'));
+const ed = { id: "e1", client_user_id: "u1" };
+const mine = { userId: "u1", role: "client" };
+const other = { userId: "u2", role: "client" };
+const admin = { userId: "a", role: "admin" };
+const draft = { id: "b", edition_id: "e1", status: "draft", blend_name: "X", recipe: [] };
+const live = { id: "c", edition_id: "e1", status: "approved", blend_name: "Y", recipe: [{ ingredient: "A", amount: "1" }] };
+assert.strictEqual(skin.visibleBlends(mine, [draft], ed).length, 0);
+assert.strictEqual(skin.visibleBlends(mine, [draft, live], ed).length, 1);
+assert.strictEqual(skin.visibleBlends(other, [live], ed).length, 0);
+assert.strictEqual(skin.visibleBlends(admin, [draft, live], ed).length, 2);
+assert.strictEqual(skin.blendHtml(mine, [draft], ed), "");
+assert.ok(!skin.ritualHtml(mine, { status: "draft", intro: "SECRET" }, [{ status: "draft", product_name: "P", sort_order: 1 }]).includes("SECRET"));
+assert.deepStrictEqual(skin.textToRecipe("Clary sage | 30 drops | calm\n\nFennel | 20 drops"), [
+  { ingredient: "Clary sage", amount: "30 drops", why: "calm" },
+  { ingredient: "Fennel", amount: "20 drops", why: "" }
+]);
+assert.ok(skin.blendHtml(mine, [{ id: "d", edition_id: "e1", status: "approved", blend_name: "<b>x</b>", recipe: [] }], ed).includes("&lt;b&gt;"));
+assert.ok(skinSql.includes("reorder_text"));
+const rb = skin.blendHtml(mine, [{ id: "r", edition_id: "e1", status: "approved", blend_name: "R", made_on: "2026-11-25", reorder_text: "Reorder in 30 to 45 days", recipe: [] }], ed);
+assert.ok(rb.includes("Reorder in 30 to 45 days (December 25, 2026 to January 9, 2027)"));
+assert.ok(!skin.blendHtml(mine, [{ id: "r", edition_id: "e1", status: "approved", blend_name: "R", recipe: [] }], ed).includes("eorder"));
