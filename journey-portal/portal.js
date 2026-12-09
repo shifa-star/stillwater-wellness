@@ -58,7 +58,7 @@
     host.classList.remove("hidden");
     var admin = access.isAdmin(viewer);
     if (!edition && !admin) {
-      host.innerHTML = '<section class="card"><h2>No edition yet</h2><p>This sign-in is not attached to a client edition. Ask Clan Mother to invite this email. There is no public registration.</p></section>';
+      host.innerHTML = '<section class="card"><h2>No sanctuary yet</h2><p>This sign-in is not attached to a sanctuary. Ask Clan Mother to invite this email. There is no public registration.</p></section>';
       return;
     }
     if (!edition) {
@@ -115,7 +115,7 @@
 
   function adminLanding(viewer) {
     return '<p class="note">Signed in as ' + esc(viewer.email) + ".</p>"
-      + '<nav class="nav" aria-label="Edition sections"><button type="button" class="pill quiet" data-view="admin" aria-current="true">Review</button></nav>';
+      + '<nav class="nav" aria-label="Sanctuary sections"><button type="button" class="pill quiet" data-view="admin" aria-current="true">Review</button></nav>';
   }
 
   function shellHtml(viewer, edition, admin, view, showBlend) {
@@ -140,8 +140,8 @@
     if (admin) {
       nav += '<button type="button" class="pill quiet" data-view="admin" aria-current="' + (view === "admin" ? "true" : "false") + '">Review</button>';
     }
-    return '<p class="note">Signed in as ' + esc(viewer.email) + ". Edition for " + esc(edition.display_name || edition.client_email) + ".</p>"
-      + '<nav class="nav" aria-label="Edition sections">' + nav + "</nav>";
+    return '<p class="note">Signed in as ' + esc(viewer.email) + ". Sanctuary for " + esc(edition.display_name || edition.client_email) + ".</p>"
+      + '<nav class="nav" aria-label="Sanctuary sections">' + nav + "</nav>";
   }
 
   function viewHtml(view, data) {
@@ -236,7 +236,7 @@
   }
 
   function nameHtml(edition) {
-    return '<section class="panel"><h2>Your name</h2><form id="name-form"><label for="display-name">Name on this edition</label><input id="display-name" value="' + esc(edition.display_name || "") + '" maxlength="80"><button class="pill" type="submit">Save name</button></form></section>';
+    return '<section class="panel"><h2>Your name</h2><form id="name-form"><label for="display-name">Name on this sanctuary</label><input id="display-name" value="' + esc(edition.display_name || "") + '" maxlength="80"><button class="pill" type="submit">Save name</button></form></section>';
   }
 
   function editionById(editions, id) {
@@ -297,8 +297,8 @@
     var notice = data.notice ? '<p class="status" id="edition-notice">' + esc(data.notice) + "</p>" : "";
     var planOptions = '<option value="">Choose a client</option>' + editionOptions(editions, openId);
     var planForm = editions.length
-      ? '<form id="plan-form"><label for="plan-edition">Edition</label><select id="plan-edition" required>' + planOptions + '</select><label for="plan-title">Title</label><input id="plan-title" value="Wellness Success Plan" maxlength="160" required><label for="plan-body">Plan</label><textarea id="plan-body"></textarea><label for="plan-link">Link to Google Doc or PDF</label><input id="plan-link" type="url" inputmode="url" placeholder="https://"><button class="pill" type="submit">Save as draft</button><p id="plan-status" class="status"></p></form>'
-      : "<p>Create an edition first. Then you can add a plan.</p>";
+      ? '<form id="plan-form"><label for="plan-edition">Sanctuary</label><select id="plan-edition" required>' + planOptions + '</select><label for="plan-title">Title</label><input id="plan-title" value="Wellness Success Plan" maxlength="160" required><label for="plan-body">Plan</label><textarea id="plan-body"></textarea><label for="plan-link">Link to Google Doc or PDF</label><input id="plan-link" type="url" inputmode="url" placeholder="https://"><button class="pill" type="submit">Save as draft</button><p id="plan-status" class="status"></p></form>'
+      : "<p>Create a sanctuary first. Then you can add a plan.</p>";
     return '<section class="panel"><h2>Review</h2>'
       + picker
       + notice
@@ -310,7 +310,7 @@
       + "</section>"
       + (data.admin ? skin.ritualAdminHtml(data.ritual && data.ritual.settings, data.ritual && data.ritual.products) : "")
       + (data.admin && open ? skin.blendAdminHtml(open, data.blends, data.blendInternal) : "")
-      + '<section class="panel"><h3>Invite a client</h3><form id="invite-form"><label for="invite-email">Email</label><input id="invite-email" type="email" required><label for="invite-name">Name</label><input id="invite-name" maxlength="80"><button class="pill" type="submit">Create edition</button></form><p id="invite-status" class="status"></p><p class="note">Creating the edition does not send mail from this page. Invite that email from Authentication, Users, so they can sign in. There is no public registration.</p></section>';
+      + '<section class="panel"><h3>Invite a client</h3><form id="invite-form"><label for="invite-email">Email</label><input id="invite-email" type="email" required><label for="invite-name">Name</label><input id="invite-name" maxlength="80"><button class="pill" type="submit">Create sanctuary</button></form><p id="invite-status" class="status"></p><p class="note">Creating the sanctuary does not send mail from this page. Invite that email from Authentication, Users, so they can sign in. There is no public registration.</p></section>';
   }
 
   function fillPlanBodies(host, lists) {
@@ -472,7 +472,7 @@
         options: { shouldCreateUser: false, emailRedirectTo: location.origin + "/journey-portal/" }
       });
     }).then(function (res) {
-      if (res && res.error) setStatus("This email is not on an edition. There is no public registration.");
+      if (res && res.error) setStatus("This email is not on a sanctuary. There is no public registration.");
       else setStatus("If this email is invited, a sign-in link is on its way.");
     }).catch(function () {
       setStatus("Could not send the sign-in link.");
@@ -690,7 +690,7 @@
     sb.rpc("portal_admin_create_edition", { p_email: typed, p_display_name: name }).then(function (created) {
       if (!created || created.error) {
         var node = $("invite-status");
-        if (node) node.textContent = "The edition was not created.";
+        if (node) node.textContent = "The sanctuary was not created.";
         return;
       }
       var newId = created.data ? String(created.data) : "";
@@ -706,7 +706,7 @@
         state.edition = next;
         state.view = "admin";
         var shown = next && next.client_email ? next.client_email : typed;
-        state.notice = "Edition created for " + shown + ". No email was sent. Next step: invite this email in Supabase Authentication > Users.";
+        state.notice = "Sanctuary created for " + shown + ". No email was sent. Next step: invite this email in Supabase Authentication > Users.";
         var jobs = [loadPlanDrafts()];
         if (state.edition) jobs.push(loadEdition(state.edition.id));
         else clearEditionNotes();

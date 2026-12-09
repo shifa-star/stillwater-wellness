@@ -60,7 +60,7 @@ assert.ok(client.includes("Plan for "));
 assert.ok(client.includes("Note for "));
 assert.ok(client.includes('id="review-edition"'));
 assert.ok(client.includes("Choose a client to open their page."));
-assert.ok(client.includes("Edition created for "));
+assert.ok(client.includes("Sanctuary created for "));
 assert.ok(client.includes("No email was sent. Next step: invite this email in Supabase Authentication > Users."));
 assert.ok(!client.includes("if (!state.edition && state.editions[0])"));
 assert.ok(docs.includes("does not open the oldest edition"));
@@ -93,7 +93,7 @@ assert.strictEqual(access.screenFor(shifa, null), "admin");
 assert.strictEqual(access.screenFor({ userId: "admin-2", email: "other@example.com", role: "admin" }, null), "admin");
 assert.strictEqual(access.screenFor(clientA, null), "missing");
 assert.strictEqual(access.screenFor(clientA, editionA), "client");
-assert.ok(client.indexOf("access.isAdmin") < client.indexOf("No edition yet"));
+assert.ok(client.indexOf("access.isAdmin") < client.indexOf("No sanctuary yet"));
 assert.ok(client.includes('if (!edition && !admin)'));
 assert.deepStrictEqual(
   access.visibleSummaries(clientA, summaries, editions).map(function (s) { return s.id; }),
