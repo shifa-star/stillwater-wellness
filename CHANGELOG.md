@@ -5,6 +5,7 @@ All notable changes to this project are tracked here. This project follows
 
 ## [Unreleased]
 
+- The Sanctuary Locations page at `/oneness-lifestyles-app/locations.html` now shows only the Waikiki sanctuary at 2452 Tusitala St. The home tile uses singular wording.
 - Visitor-facing copy that called the Sanctuary "the app" now says "Sanctuary of Self Healing", including the free Porch list on The Advocate's Walk and the Nia gate note.
 - The Sanctuary home at `/oneness-lifestyles-app/` shows "The New Covenant" above "Where the Healing Waters Flow", and a card titled "What is the New Covenant?" that opens the Wisdom Teaching slides.
 - A personal invitation on `/jan13/` shows near the top, under the eyebrow and above the title, when `ref` is in the address. `via=person` reads "Personal invitation from " plus the name. Any other `ref` reads "Personal invitation, " plus the name. With no `ref`, that line stays hidden and the page looks the same. The "How did you hear about this event?" field still fills with the same words.
