@@ -368,16 +368,7 @@ body {
   color: var(--text-2);
 }
 
-/* ---------- Disclaimer + no-JS note ---------- */
-.survey-disclaimer {
-  margin: 22px 0 0;
-  padding: 14px 16px;
-  background-color: var(--bg);
-  border-left: 4px solid var(--brand-sand);
-  border-radius: 8px;
-  color: var(--text-2);
-}
-
+/* ---------- No-JS note ---------- */
 .noscript-note {
   margin: 0 0 40px;
   text-align: center;

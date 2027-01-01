@@ -5,6 +5,7 @@ All notable changes to this project are tracked here. This project follows
 
 ## [Unreleased]
 
+- Medical disclaimer lines are removed from the Sanctuary of Self Healing, including the footer line "Gentle wisdom for reflection, not medical advice, diagnosis, or treatment." The rest of the invitation footer stays. The same kind of disclaimer is also removed from My Wholeness Sanctuary and the sitting-room form hints.
 - The Sanctuary Locations page at `/oneness-lifestyles-app/locations.html` now shows only the Waikiki sanctuary at 2452 Tusitala St. The home tile uses singular wording.
 - Visitor-facing copy that called the Sanctuary "the app" now says "Sanctuary of Self Healing", including the free Porch list on The Advocate's Walk and the Nia gate note.
 - The Sanctuary home at `/oneness-lifestyles-app/` shows "The New Covenant" above "Where the Healing Waters Flow", and a card titled "What is the New Covenant?" that opens the Wisdom Teaching slides.
