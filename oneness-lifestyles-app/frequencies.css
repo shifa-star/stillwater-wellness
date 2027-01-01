@@ -1,0 +1,458 @@
+/* frequencies.css: Frequencies teaching page for the Sanctuary of Self Healing.
+   Palette, Georgia type, and 18px floor match the app shell. */
+
+.freq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.frequencies-page .site-name a {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.teaching-toggle {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--brand-blue);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--brand-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.teaching-toggle[aria-pressed="true"] {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+}
+
+.teaching-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: #eef2ff;
+  border-bottom: 4px solid var(--brand-sand);
+  padding: 12px 0;
+}
+
+.teaching-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.teaching-bar-label {
+  margin: 0;
+  font-weight: bold;
+  color: var(--brand-blue);
+}
+
+.teaching-mode {
+  display: flex;
+  gap: 8px;
+}
+
+.teaching-mode-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--brand-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.teaching-mode-btn.is-current {
+  border-color: var(--brand-blue);
+  background-color: var(--brand-blue);
+  color: #ffffff;
+}
+
+.teaching-step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.teaching-step-nav[hidden],
+.teaching-bar[hidden],
+.player-card[hidden],
+.player-note[hidden],
+.sequence-panel[hidden] {
+  display: none;
+}
+
+.teaching-step-status {
+  margin: 0;
+  color: var(--brand-blue);
+  font-weight: bold;
+}
+
+.btn-quiet {
+  background-color: var(--surface);
+  border: 2px solid var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+.btn-quiet:hover,
+.btn-quiet:focus-visible {
+  background-color: #eef2ff;
+}
+
+.freq-hero {
+  padding-bottom: 36px;
+}
+
+.freq-kicker {
+  margin: 0 0 12px;
+  letter-spacing: 0.08em;
+  color: #6a5842;
+  font-style: italic;
+}
+
+.freq-section p,
+.freq-section li {
+  color: var(--text-2);
+}
+
+.freq-list {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+
+.freq-list li {
+  margin: 0 0 10px;
+}
+
+.intent-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.intent-btn {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  text-align: left;
+  border: 2px solid var(--line);
+  border-left: 6px solid var(--brand-blue);
+  border-radius: 12px;
+  background-color: var(--surface);
+  color: var(--brand-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.intent-btn.is-current,
+.intent-btn:hover,
+.intent-btn:focus-visible {
+  border-color: var(--brand-blue);
+  box-shadow: 0 2px 12px rgba(40, 56, 144, 0.14);
+}
+
+.player-card {
+  padding: 22px 20px 24px;
+  background-color: var(--surface);
+  border: 2px solid var(--line);
+  border-top: 6px solid var(--brand-sand);
+  border-radius: 12px;
+}
+
+.player-kicker {
+  margin: 0 0 8px;
+  color: #6a5842;
+  font-style: italic;
+}
+
+.player-title {
+  margin: 0 0 10px;
+  color: var(--brand-blue);
+  font-size: 1.45rem;
+}
+
+.player-oils,
+.player-note,
+.sequence-status,
+.player-live {
+  margin: 0 0 12px;
+}
+
+.freq-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.freq-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--bg);
+  color: var(--brand-blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.freq-chip.is-current {
+  border-color: var(--brand-blue);
+  background-color: var(--brand-blue);
+  color: #ffffff;
+}
+
+.player-actions,
+.sequence-actions {
+  margin: 0 0 16px;
+}
+
+.volume-label {
+  display: block;
+  margin: 0 0 8px;
+  font-weight: bold;
+  color: var(--brand-blue);
+}
+
+.volume-slider {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  min-height: 44px;
+  margin-top: 8px;
+  accent-color: var(--brand-blue);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 20px;
+}
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface);
+}
+
+.freq-table th,
+.freq-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.freq-table th {
+  background-color: #eef2ff;
+  color: var(--brand-blue);
+}
+
+.table-play {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--brand-green);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.oil-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+.oil-card,
+.sequence-example {
+  padding: 20px 18px;
+  background-color: var(--surface);
+  border: 2px solid var(--line);
+  border-top: 6px solid var(--brand-sand);
+  border-radius: 12px;
+}
+
+.oil-card h3,
+.sequence-example h3 {
+  margin: 0 0 8px;
+  color: var(--brand-blue);
+}
+
+.oil-mhz {
+  margin: 0 0 10px;
+  font-weight: bold;
+  color: #6a5842;
+}
+
+.sequence-example {
+  margin: 8px 0 0;
+}
+
+.sacred-line,
+.sacred-close {
+  text-align: center;
+  color: var(--brand-blue);
+}
+
+.sacred-line {
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.sacred-close {
+  font-size: 1.35rem;
+  font-weight: bold;
+}
+
+.freq-back {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.freq-back a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--brand-blue);
+  font-weight: bold;
+}
+
+.noscript-note {
+  margin: 16px 0 0;
+}
+
+@media (min-width: 720px) {
+  .intent-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .oil-cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .frequencies-page .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .freq-table thead {
+    display: none;
+  }
+
+  .freq-table,
+  .freq-table tbody,
+  .freq-table tr,
+  .freq-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .freq-table tr {
+    margin: 0 0 14px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--surface);
+  }
+
+  .freq-table td {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .freq-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .freq-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    color: var(--brand-blue);
+  }
+}
+
+/* Teaching view: larger type, clean surfaces, suited to screen sharing. */
+body.teaching-view {
+  background-color: #ffffff;
+}
+
+body.teaching-view .freq-hero,
+body.teaching-view .freq-section {
+  background-color: #ffffff;
+}
+
+body.teaching-view .hero-heading {
+  font-size: 2.6rem;
+}
+
+body.teaching-view .hero-subheading,
+body.teaching-view .freq-section p,
+body.teaching-view .freq-section li,
+body.teaching-view .freq-table,
+body.teaching-view .intent-btn,
+body.teaching-view .player-title {
+  font-size: 1.35rem;
+  line-height: 1.55;
+}
+
+body.teaching-view .section-heading {
+  font-size: 2.1rem;
+}
+
+body.teaching-view .invite-footer {
+  display: none;
+}
+
+body.teaching-view.teaching-steps .freq-section {
+  display: none;
+}
+
+body.teaching-view.teaching-steps .freq-section.is-active {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .freq-header {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .freq-hero .hero-heading {
+    font-size: 1.9rem;
+  }
+
+  body.teaching-view .hero-heading {
+    font-size: 2.1rem;
+  }
+
+  body.teaching-view .section-heading {
+    font-size: 1.7rem;
+  }
+}

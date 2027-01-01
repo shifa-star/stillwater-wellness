@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frequencies · Oneness Lifestyles</title>
+  <meta name="description" content="Frequencies for body, emotion, and environment. A teaching companion for Quantum Frequency Therapy and the AO Scan.">
+  <meta name="theme-color" content="#283890">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="sanctuary.webmanifest">
+  <link rel="icon" href="seal.ico" sizes="any">
+  <link rel="icon" href="seal-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="seal-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="seal-180.png" sizes="180x180">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="frequencies.css">
+  <link rel="stylesheet" href="sanctuary-footer.css">
+</head>
+<body id="top" class="frequencies-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container freq-header">
+      <p class="site-name"><a href="index.html">Oneness Lifestyles</a></p>
+      <button type="button" class="teaching-toggle" id="teaching-toggle" aria-pressed="false">Teaching view</button>
+    </div>
+  </header>
+
+  <div class="teaching-bar" id="teaching-bar" hidden>
+    <div class="container teaching-bar-inner">
+      <p class="teaching-bar-label">Teaching view</p>
+      <div class="teaching-mode" role="group" aria-label="Teaching layout">
+        <button type="button" class="teaching-mode-btn is-current" id="teaching-scroll" aria-pressed="true">Clean scroll</button>
+        <button type="button" class="teaching-mode-btn" id="teaching-steps" aria-pressed="false">One section</button>
+      </div>
+      <div class="teaching-step-nav" id="teaching-step-nav" hidden>
+        <button type="button" class="btn teaching-step-btn" id="teaching-prev">Previous</button>
+        <p class="teaching-step-status" id="teaching-step-status">Section 1 of 10</p>
+        <button type="button" class="btn teaching-step-btn" id="teaching-next">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="hero freq-hero" aria-labelledby="freq-heading">
+      <div class="container">
+        <p class="freq-kicker">Oneness Wellness Lifestyles</p>
+        <h1 class="hero-heading" id="freq-heading">Frequencies for Body, Emotion, and Environment</h1>
+        <p class="hero-subheading">A teaching companion for Quantum Frequency Therapy and a quiet resource after an AO Scan.</p>
+      </div>
+    </section>
+
+    <section class="section freq-section" id="how-to" data-teach-section aria-labelledby="how-to-heading">
+      <div class="container">
+        <h2 class="section-heading" id="how-to-heading">How to use this guide</h2>
+        <p>This page gathers core frequencies, essential oil readings from the Young and Tainio lineage, and simple ways to pair them. Choose a tone and an oil that match the intention of a sitting, a scan, or a quiet personal practice: grounding, emotional clearing, heart opening, or clearing a room.</p>
+        <p>Tap an intention below to see the matching frequency and oils. Press Play to hear the tone softly. You may also rest with the tables, one line at a time.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt freq-section" id="intention" data-teach-section aria-labelledby="intention-heading">
+      <div class="container">
+        <h2 class="section-heading" id="intention-heading">Choose an intention</h2>
+        <p>Tap what you are sitting with. The matching frequency and featured oils will appear. Sound begins only when you press Play.</p>
+        <div class="intent-grid" id="intent-grid" role="group" aria-label="Intentions">
+          <button type="button" class="intent-btn" data-intent="grounding">Grounding and security</button>
+          <button type="button" class="intent-btn" data-intent="clearing">Emotional clearing and change</button>
+          <button type="button" class="intent-btn" data-intent="heart">Heart opening and peace</button>
+          <button type="button" class="intent-btn" data-intent="harmony">Relational harmony</button>
+          <button type="button" class="intent-btn" data-intent="balanced">Balanced root to heart</button>
+          <button type="button" class="intent-btn" data-intent="environment">Environmental clearing</button>
+        </div>
+
+        <div class="player-card" id="player-card" hidden>
+          <p class="player-kicker" id="player-kicker">Matching frequency and oils</p>
+          <h3 class="player-title" id="player-title">Grounding and security</h3>
+          <p class="player-oils" id="player-oils">Featured oils: Galbanum, Angelica</p>
+          <div class="freq-choice" id="freq-choice" role="group" aria-label="Matching frequencies"></div>
+          <p class="player-note" id="player-note" hidden>Headphones help with 7.83 Hz. This tone is offered as a binaural beat, 200 Hz in the left ear and 207.83 Hz in the right.</p>
+          <div class="sequence-panel" id="sequence-panel" hidden>
+            <p>For a balanced session, play the sequence: 5 minutes of 7.83 Hz with Galbanum inhalation, then 10 minutes of 528 Hz with Rose, then quiet integration.</p>
+            <p class="sequence-status" id="sequence-status">Ready to begin.</p>
+            <p class="sequence-actions">
+              <button type="button" class="btn" id="sequence-play">Play sequence</button>
+              <button type="button" class="btn btn-quiet" id="sequence-skip" hidden>Skip ahead</button>
+            </p>
+          </div>
+          <p class="player-actions">
+            <button type="button" class="btn" id="tone-play" aria-pressed="false">Play</button>
+          </p>
+          <label class="volume-label" for="tone-volume">Volume
+            <input class="volume-slider" id="tone-volume" type="range" min="0" max="40" value="12" aria-valuemin="0" aria-valuemax="40" aria-valuenow="12">
+          </label>
+          <p class="player-live" id="player-live" aria-live="polite"></p>
+        </div>
+        <noscript>
+          <p class="noscript-note">The tables below still hold the matching frequencies and oils. Sound on this page needs JavaScript, and it starts only when you press Play.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section freq-section" id="core" data-teach-section aria-labelledby="core-heading">
+      <div class="container">
+        <h2 class="section-heading" id="core-heading">Core frequencies</h2>
+        <p>These are the frequencies most often used in sound and frequency practices for body and environment. The Solfeggio set and Schumann resonance are traditional attributions. Brainwave ranges describe common resting and meditation targets.</p>
+        <div class="table-wrap">
+          <table class="freq-table">
+            <thead>
+              <tr>
+                <th scope="col">Frequency</th>
+                <th scope="col">Traditional focus</th>
+                <th scope="col">Emotional and practical association</th>
+                <th scope="col">Listen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Frequency">7.83 Hz</td>
+                <td data-label="Traditional focus">Schumann, Earth resonance</td>
+                <td data-label="Association">Grounding, settling, environmental balancing</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="7.83" data-binaural="true">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">174 Hz</td>
+                <td data-label="Traditional focus">Solfeggio</td>
+                <td data-label="Association">Sense of security, physical ease and comfort</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="174">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">285 Hz</td>
+                <td data-label="Traditional focus">Solfeggio</td>
+                <td data-label="Association">Cellular renewal, energy restoration</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="285">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">396 Hz</td>
+                <td data-label="Traditional focus">Solfeggio</td>
+                <td data-label="Association">Releasing fear and guilt, emotional grounding</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="396">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">417 Hz</td>
+                <td data-label="Traditional focus">Solfeggio</td>
+                <td data-label="Association">Clearing stuck energy, inviting change</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="417">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">528 Hz</td>
+                <td data-label="Traditional focus">Solfeggio</td>
+                <td data-label="Association">Transformation, heart opening, peace</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="528">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">639 Hz</td>
+                <td data-label="Traditional focus">Solfeggio</td>
+                <td data-label="Association">Relational harmony, connection</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="639">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">Delta 0.5 to 4 Hz</td>
+                <td data-label="Traditional focus">Brainwave</td>
+                <td data-label="Association">Deep rest, physical restoration</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="2.25" data-binaural="true" data-label-hz="Delta">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">Theta 4 to 8 Hz</td>
+                <td data-label="Traditional focus">Brainwave</td>
+                <td data-label="Association">Deep relaxation, emotional processing, meditation</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="6" data-binaural="true" data-label-hz="Theta">Play</button></td>
+              </tr>
+              <tr>
+                <td data-label="Frequency">Alpha 8 to 12 Hz</td>
+                <td data-label="Traditional focus">Brainwave</td>
+                <td data-label="Association">Calm alertness, ease</td>
+                <td data-label="Listen"><button type="button" class="table-play" data-play-hz="10" data-binaural="true" data-label-hz="Alpha">Play</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>In these traditions, lower frequencies such as Schumann, 174 to 396 Hz, and delta or theta are associated with calming, releasing tension, or softening fear. Mid range tones such as 528 Hz and 639 Hz are linked to more open, warm, or connected emotional states. Each body meets a tone in its own way.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt freq-section" id="oils" data-teach-section aria-labelledby="oils-heading">
+      <div class="container">
+        <h2 class="section-heading" id="oils-heading">Essential oil frequencies in the Young and Tainio lineage</h2>
+        <p>The figures below come from measurements associated with Dr. Gary Young and Bruce Tainio, using the BT3 Frequency Monitoring System in the 1990s. They are reported in megahertz (MHz). A healthy body range in this lineage is often listed as about 62 to 78 MHz. Oils at or below 78 MHz are frequently described as more physical and body focused. Higher values are described as more emotional or spiritual. These are traditional attributions.</p>
+        <div class="table-wrap">
+          <table class="freq-table">
+            <thead>
+              <tr>
+                <th scope="col">Essential oil</th>
+                <th scope="col">Reported MHz</th>
+                <th scope="col">Traditional associations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Essential oil">Rose (Rosa damascena)</td>
+                <td data-label="Reported MHz">320</td>
+                <td data-label="Associations">Highest cited; heart, love, devotion, body, mind, and spirit connection</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Helichrysum</td>
+                <td data-label="Reported MHz">181</td>
+                <td data-label="Associations">Cellular renewal, emotional tenderness, fresh grief</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Ravensara</td>
+                <td data-label="Reported MHz">134</td>
+                <td data-label="Associations">Breath and clarity, protective, clarifying</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Lavender</td>
+                <td data-label="Reported MHz">118</td>
+                <td data-label="Associations">Calming, emotional balance, settling</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Myrrh and Blue Chamomile</td>
+                <td data-label="Reported MHz">105</td>
+                <td data-label="Associations">Grounding, deep quiet, emotional softness</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Melissa (Lemon Balm)</td>
+                <td data-label="Reported MHz">102</td>
+                <td data-label="Associations">Uplifting, calming</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Juniper</td>
+                <td data-label="Reported MHz">98</td>
+                <td data-label="Associations">Clearing, space purification</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Sandalwood</td>
+                <td data-label="Reported MHz">96</td>
+                <td data-label="Associations">Stillness, meditation, emotional grounding</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Angelica</td>
+                <td data-label="Reported MHz">85</td>
+                <td data-label="Associations">Protection, root energy, spiritual grounding</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Peppermint</td>
+                <td data-label="Reported MHz">78</td>
+                <td data-label="Associations">Alertness, clarity, invigoration</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Galbanum</td>
+                <td data-label="Reported MHz">56</td>
+                <td data-label="Associations">Deep grounding, resinous</td>
+              </tr>
+              <tr>
+                <td data-label="Essential oil">Basil</td>
+                <td data-label="Reported MHz">52</td>
+                <td data-label="Associations">Practical, everyday, lowest commonly listed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Body reference in the same tradition: a healthy range is often listed as 62 to 78 MHz.</p>
+      </div>
+    </section>
+
+    <section class="section freq-section" id="featured" data-teach-section aria-labelledby="featured-heading">
+      <div class="container">
+        <h2 class="section-heading" id="featured-heading">Featured oils for blending</h2>
+        <div class="oil-cards">
+          <article class="oil-card">
+            <h3>Rose</h3>
+            <p class="oil-mhz">320 MHz</p>
+            <p>A high note oil. Traditionally used for heart centered, transformative, or tender work. Love, devotion, and the meeting of body, mind, and spirit.</p>
+          </article>
+          <article class="oil-card">
+            <h3>Helichrysum with Galbanum</h3>
+            <p class="oil-mhz">181 MHz with 56 MHz</p>
+            <p>Helichrysum is the other high note oil, used for cellular renewal and emotional tenderness. Galbanum brings deep resinous grounding, so the blend can rise and still stay rooted.</p>
+          </article>
+          <article class="oil-card">
+            <h3>Angelica</h3>
+            <p class="oil-mhz">85 MHz</p>
+            <p>A low end oil that blends well with Rose or Helichrysum. Angelica adds protective root energy and spiritual grounding.</p>
+          </article>
+        </div>
+        <p>Together, a high note floral and a low end resin or root oil make a balanced pairing from root to heart, often used when a session asks for both elevation and stability.</p>
+        <p>A simple blending idea: 1 drop Rose or Helichrysum, plus 1 to 2 drops Galbanum or Angelica, in a diffuser or diluted in a carrier for the body. The higher oil brings the emotional or spiritual tone. The lower oil anchors it.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt freq-section" id="matching" data-teach-section aria-labelledby="matching-heading">
+      <div class="container">
+        <h2 class="section-heading" id="matching-heading">Matching oils with frequencies</h2>
+        <p>The Solfeggio frequencies are in the audible Hz range, while the oil numbers are in MHz, so they are not the same physical measurement. In practice, people pair them by shared traditional intention.</p>
+        <div class="table-wrap">
+          <table class="freq-table">
+            <thead>
+              <tr>
+                <th scope="col">Intention</th>
+                <th scope="col">Suggested frequency</th>
+                <th scope="col">Featured oils</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Intention">Grounding and security</td>
+                <td data-label="Suggested frequency">7.83 Hz, 174 Hz, or 396 Hz</td>
+                <td data-label="Featured oils">Galbanum, Angelica</td>
+              </tr>
+              <tr>
+                <td data-label="Intention">Emotional clearing and change</td>
+                <td data-label="Suggested frequency">417 Hz</td>
+                <td data-label="Featured oils">Angelica, with a touch of Helichrysum</td>
+              </tr>
+              <tr>
+                <td data-label="Intention">Heart opening and peace</td>
+                <td data-label="Suggested frequency">528 Hz</td>
+                <td data-label="Featured oils">Rose or Helichrysum</td>
+              </tr>
+              <tr>
+                <td data-label="Intention">Relational harmony</td>
+                <td data-label="Suggested frequency">639 Hz</td>
+                <td data-label="Featured oils">Rose, with Galbanum as an anchor</td>
+              </tr>
+              <tr>
+                <td data-label="Intention">Balanced root to heart</td>
+                <td data-label="Suggested frequency">7.83 Hz, then 528 Hz</td>
+                <td data-label="Featured oils">Rose or Helichrysum, with Galbanum or Angelica</td>
+              </tr>
+              <tr>
+                <td data-label="Intention">Environmental clearing</td>
+                <td data-label="Suggested frequency">7.83 Hz or 417 Hz</td>
+                <td data-label="Featured oils">Galbanum, Angelica, or Juniper</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section freq-section" id="ao-scan" data-teach-section aria-labelledby="ao-scan-heading">
+      <div class="container">
+        <h2 class="section-heading" id="ao-scan-heading">Using this with the AO Scan</h2>
+        <p>After a scan, notice which frequency ranges or energetic themes feel most present. Choose a supporting oil and tone from the matching table above.</p>
+        <ul class="freq-list">
+          <li>Play the chosen frequency, or a short sequence, at low volume while you rest or integrate.</li>
+          <li>Diffuse the matching oil, or offer a drop on a tissue for inhalation.</li>
+          <li>For a balanced session, begin with a grounding frequency and a low end oil such as Galbanum or Angelica, then move to a higher frequency with Rose or Helichrysum.</li>
+          <li>Keep sessions short, about 10 to 20 minutes of focused listening or diffusion, unless you already know this practice well.</li>
+        </ul>
+        <div class="sequence-example">
+          <h3>Example sequence</h3>
+          <p>5 minutes of 7.83 Hz with Galbanum inhalation, then 10 minutes of 528 Hz with a drop of Rose on a tissue or diluted on the wrists, then quiet integration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt freq-section" id="oil-care" data-teach-section aria-labelledby="oil-care-heading">
+      <div class="container">
+        <h2 class="section-heading" id="oil-care-heading">Oil care notes</h2>
+        <ul class="freq-list">
+          <li>For the body, dilute around 1 to 2 percent. For the face, use less.</li>
+          <li>Diffuse in a ventilated room, and keep sessions short.</li>
+          <li>For pregnancy, young children, and pets, keep amounts gentle, or skip the oils.</li>
+          <li>If anything feels uncomfortable, stop, and return to quiet breath.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section freq-section" id="skin-health" data-teach-section aria-labelledby="skin-health-heading">
+      <div class="container">
+        <h2 class="section-heading" id="skin-health-heading">Frequency and Skin Health</h2>
+        <p>At 14, living with eczema, Clan Mother Shifa Ali Scott began to listen to her body. Skin Cell Awareness is that same listening. It is offered as Oneness Wellness Skin Health Care, a Totalistic Skin Health System.</p>
+        <p>Frequency work and Skin Health walk together. Both invite you to notice, to rest, and to remember the wisdom already in the living vessel. Your skin is a gateway. Come close, listen, and let the body speak in its own time.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt freq-section freq-close" id="acknowledgment" data-teach-section aria-labelledby="acknowledgment-heading">
+      <div class="container">
+        <h2 class="section-heading" id="acknowledgment-heading">Sacred Acknowledgment</h2>
+        <p class="sacred-line">This work walks in the lineage of the Ancient Ones, the Grandmothers, the Matriarchal Wisdom returning.</p>
+        <p class="sacred-close">Wholeness Remembered.</p>
+        <p class="freq-back"><a href="index.html">Back to Oneness Lifestyles</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer invite-footer">
+    <div class="invite-footer-inner">
+      <p class="invite-footer-label">An Invitation</p>
+      <p class="invite-footer-heading">You were not only invited in. You may be called to invite others.</p>
+      <p class="invite-footer-body">Self-Healing Advocates share the doorway that opened for them. If this space has touched you, there is a seat for you in the Circle of Advocates.</p>
+      <p class="invite-footer-action"><a class="invite-footer-btn" href="https://onenesswellnesslifestyles.biz/affiliate" target="_blank" rel="noopener">Become a Self-Healing Advocate</a></p>
+      <p class="invite-footer-tagline">We Are Healing Together, Wholeness Remembered</p>
+      <p class="invite-footer-muted">Sanctuary of Self Healing · Where the Healing Waters Flow</p>
+    </div>
+  </footer>
+
+  <script src="frequencies.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (err) {
+          console.warn('Service worker registration failed', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -47,6 +47,9 @@ The wellness home app lives in the `oneness-lifestyles-app/` folder:
   tired, open, tender), each suggesting a matching practice.
 - **Six gentle guides** — Breathe, Move, Rest, Meditate, Visualize,
   Nourish. Free, always, no sign-up.
+- **Frequencies** — a teaching companion for Quantum Frequency Therapy
+  and a quiet resource after an AO Scan, with core tones, oil pairings,
+  and a Teaching view.
 - **Nia's daily self-check-in** — the energy-body calibration ritual,
   gated by passcode.
 - **Two deeper doors** — @Onenesshealingbot and the free 15-minute
