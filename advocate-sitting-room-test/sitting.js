@@ -138,7 +138,7 @@
       return questionShell(
         1,
         "How does the body feel, right now?",
-        "Not a diagnosis. The felt sense. A word is enough. A paragraph is welcome.",
+        "The felt sense. A word is enough. A paragraph is welcome.",
         bodyFields,
         error
       );

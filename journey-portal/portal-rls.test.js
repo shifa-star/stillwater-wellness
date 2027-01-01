@@ -67,7 +67,7 @@ assert.ok(docs.includes("does not open the oldest edition"));
 assert.ok(client.includes("/service_role/i.test"));
 assert.ok(page.includes("shouldCreateUser: false") || client.includes("shouldCreateUser: false"));
 assert.ok(!page.includes("signUp(") && !client.includes("signUp("));
-assert.ok(page.includes("For education and awareness only, never medical advice or diagnosis."));
+assert.ok(!page.includes("never medical advice or diagnosis"));
 assert.ok(page.includes("We Are Healing Together, Wholeness Remembered"));
 assert.ok(page.includes("Highest Love, Clan Mother Shifa Ali"));
 assert.ok((page + client).includes("https://link.onenesswellnesslifestyles.com/widget/booking/GqDRwjfFbCG26t5FDfsy"));
