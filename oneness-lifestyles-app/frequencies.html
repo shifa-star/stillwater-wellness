@@ -89,11 +89,14 @@
           </div>
           <p class="player-actions">
             <button type="button" class="btn" id="tone-play" aria-pressed="false">Play</button>
+            <span class="play-status" id="play-status" hidden>Playing</span>
           </p>
+          <p class="player-help" id="player-help">Tap Play; if you hear nothing, check your volume and silent switch.</p>
           <label class="volume-label" for="tone-volume">Volume
-            <input class="volume-slider" id="tone-volume" type="range" min="0" max="40" value="12" aria-valuemin="0" aria-valuemax="40" aria-valuenow="12">
+            <input class="volume-slider" id="tone-volume" type="range" min="0" max="100" value="32" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32">
           </label>
           <p class="player-live" id="player-live" aria-live="polite"></p>
+          <audio id="silent-unlock" playsinline webkit-playsinline preload="auto" hidden></audio>
         </div>
         <noscript>
           <p class="noscript-note">The tables below still hold the matching frequencies and oils. Sound on this page needs JavaScript, and it starts only when you press Play.</p>

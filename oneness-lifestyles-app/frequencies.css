@@ -223,7 +223,36 @@
 
 .player-actions,
 .sequence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin: 0 0 16px;
+}
+
+.play-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #eef2ff;
+  color: var(--brand-blue);
+  font-weight: bold;
+}
+
+.play-status[hidden] {
+  display: none;
+}
+
+.player-card.is-playing {
+  border-color: var(--brand-blue);
+  box-shadow: 0 2px 12px rgba(40, 56, 144, 0.16);
+}
+
+.player-help {
+  margin: 0 0 12px;
+  color: var(--text-2);
 }
 
 .volume-label {

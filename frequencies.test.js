@@ -57,8 +57,14 @@ assert.ok(js.includes("webkitAudioContext"));
 assert.ok(js.includes("createChannelMerger"));
 assert.ok(js.includes("207.83") || js.includes("CARRIER + Number(tone.hz)"));
 assert.ok(js.includes("linearRampToValueAtTime"));
+assert.ok(js.includes("ctx.resume"));
+assert.ok(js.includes("silent-unlock"));
+assert.ok(js.includes("createBuffer"));
 assert.ok(html.includes('id="tone-volume"'));
 assert.ok(html.includes('id="teaching-toggle"'));
+assert.ok(html.includes('id="play-status"'));
+assert.ok(html.includes("Tap Play; if you hear nothing, check your volume and silent switch."));
+assert.ok(html.includes('value="32"'));
 
 assert.ok(!/[\u2012\u2013\u2014\u2015\u2190\u2191\u2192\u2193\u21D2\u2794\u279C\u27A1]/.test(page), "dashes or arrows remain");
 assert.ok(!/disclaimer/i.test(page));
@@ -76,6 +82,6 @@ assert.ok(!/practitioner/i.test(page));
 assert.ok(sw.includes("frequencies.html"));
 assert.ok(sw.includes("frequencies.css"));
 assert.ok(sw.includes("frequencies.js"));
-assert.ok(sw.includes("oneness-lifestyles-shell-v44"));
+assert.ok(sw.includes("oneness-lifestyles-shell-v45"));
 
 console.log("frequencies page checks ok");
