@@ -60,6 +60,25 @@
       font-style: italic;
       color: var(--brand-blue);
     }
+    .location-glimpse {
+      margin: 0 0 16px;
+      text-align: center;
+    }
+    .location-glimpse video {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 12px;
+      background-color: #1b2248;
+    }
+    .location-glimpse figcaption {
+      max-width: 360px;
+      margin: 10px auto 0;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
     .location-directions {
       display: inline-block;
       min-height: 44px;
@@ -94,6 +113,10 @@
       .location-card h2 {
         font-size: 1.25rem;
       }
+      .location-glimpse video,
+      .location-glimpse figcaption {
+        max-width: 100%;
+      }
     }
   </style>
 </head>
@@ -121,6 +144,13 @@
             <h2>Oneness Wellness Lifestyles, Sanctuary of Self Healing, Waikiki</h2>
             <p class="location-address">2452 Tusitala St, Honolulu, HI</p>
             <p>A sixth-floor sanctuary in Waikiki, two blocks from the beach, between the Pacific Ocean and the Ala Wai Canal. Arrive on the lanai among aloe and soft greenery, settle beneath the mandala and the dreamcatcher, and let your nervous system rest. By arrangement, the rooftop opens to ocean and Diamond Head views, and warm water, the dry sauna, and the pool are offered as gentle restorative intervals.</p>
+            <figure class="location-glimpse">
+              <video id="sanctuary-glimpse" controls playsinline webkit-playsinline preload="none" width="540" height="960" data-poster="images/sanctuary-waikiki-poster.webp">
+                <source data-src="images/sanctuary-waikiki.mp4" type="video/mp4">
+                <img src="images/sanctuary-waikiki-poster.webp" alt="Colorful mandala in the Sanctuary of Self Healing in Waikiki" loading="lazy" width="360" height="640">
+              </video>
+              <figcaption>Breathe, soften, and let your body settle. A glimpse of the Sanctuary of Self Healing in Waikiki, Hawai‘i.</figcaption>
+            </figure>
             <p class="location-tagline">We Are Healing Together, Wholeness Remembered.</p>
             <a class="location-directions" href="https://www.google.com/maps/search/?api=1&amp;query=2452%20Tusitala%20St%2C%20Honolulu%2C%20HI" target="_blank" rel="noopener">Get Directions</a>
           </article>
@@ -140,5 +170,55 @@
       <p class="invite-footer-muted">Sanctuary of Self Healing · Where the Healing Waters Flow</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var video = document.getElementById("sanctuary-glimpse");
+      if (!video) return;
+
+      var posterUrl = video.getAttribute("data-poster");
+      function applyPoster() {
+        if (posterUrl && video.getAttribute("poster") !== posterUrl) {
+          video.setAttribute("poster", posterUrl);
+        }
+      }
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              applyPoster();
+              observer.disconnect();
+              break;
+            }
+          }
+        }, { rootMargin: "120px 0px" });
+        observer.observe(video);
+      } else {
+        applyPoster();
+      }
+
+      // WebKit may ignore preload="none" and fetch the file on load.
+      // Keep the source unset until the visitor presses play.
+      function attachSources() {
+        if (video.getAttribute("data-ready") === "1") return;
+        video.setAttribute("data-ready", "1");
+        var sources = video.querySelectorAll("source[data-src]");
+        for (var i = 0; i < sources.length; i++) {
+          sources[i].setAttribute("src", sources[i].getAttribute("data-src"));
+        }
+        video.load();
+      }
+
+      video.addEventListener("pointerdown", attachSources);
+      video.addEventListener("touchstart", attachSources, { passive: true });
+      video.addEventListener("play", function () {
+        if (video.getAttribute("data-ready") === "1") return;
+        attachSources();
+        var playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === "function") {
+          playAttempt.catch(function () {});
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
