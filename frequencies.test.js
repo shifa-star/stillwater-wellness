@@ -82,6 +82,6 @@ assert.ok(!/practitioner/i.test(page));
 assert.ok(sw.includes("frequencies.html"));
 assert.ok(sw.includes("frequencies.css"));
 assert.ok(sw.includes("frequencies.js"));
-assert.ok(sw.includes("oneness-lifestyles-shell-v45"));
+assert.ok(sw.includes("oneness-lifestyles-shell-v46"));
 
 console.log("frequencies page checks ok");

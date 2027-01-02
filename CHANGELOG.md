@@ -5,6 +5,7 @@ All notable changes to this project are tracked here. This project follows
 
 ## [Unreleased]
 
+- The Sanctuary Locations page at `/oneness-lifestyles-app/locations.html` shows a short Waikiki glimpse video. The poster loads when the player is in view, and the video file waits until play. The service worker cache is bumped so returning visitors pick up the new page.
 - Frequencies Play now unlocks Safari audio on tap, starts a running tone, and shows a Playing state. Default volume is louder and still gentle. The service worker cache is bumped so phones pick up the new sound script.
 - A Frequencies page is served at `/oneness-lifestyles-app/frequencies.html`. The Sanctuary home has a Frequencies tile. The page holds the teaching tables, an intention picker with soft browser tones, and a Teaching view for Thursday Quantum Frequency Therapy sessions.
 - Medical disclaimer lines are removed from the Sanctuary of Self Healing, including the footer line "Gentle wisdom for reflection, not medical advice, diagnosis, or treatment." The rest of the invitation footer stays. The same kind of disclaimer is also removed from My Wholeness Sanctuary and the sitting-room form hints.
